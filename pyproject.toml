@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "warroom"
+version = "0.1.0"
+description = "Resilient multi-agent incident root-cause analysis on LangGraph: planner, parallel specialists, judge, and chaos testing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "langgraph>=1.0",
+  "anthropic>=2.0",
+  "pydantic>=2.7",
+  "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+warroom = "warroom.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warroom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
